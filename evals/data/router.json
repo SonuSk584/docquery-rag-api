@@ -1,0 +1,12 @@
+[
+  {"message": "How many leave days do I get?", "intent": "question"},
+  {"history": ["How much is the learning budget?", "30,000 rupees per year."], "message": "Does it roll over?", "intent": "question", "rewrite_contains": "budget"},
+  {"history": ["How long is probation?", "Three months."], "message": "What notice is needed during it?", "intent": "question", "rewrite_contains": "probation"},
+  {"message": "I'd like to book an interview", "intent": "booking"},
+  {"message": "Book me an interview. I'm Asha Rai, asha@example.com", "intent": "booking", "slots": {"name": "Asha Rai", "email": "asha@example.com"}},
+  {"active": true, "message": "tomorrow at 3pm", "intent": "booking", "slots": {"date": "2027-01-01", "time": "15:00"}},
+  {"active": true, "awaiting": true, "message": "yes, that's right", "intent": "confirm"},
+  {"active": true, "awaiting": true, "message": "make it 4pm instead", "intent": "booking", "slots": {"time": "16:00"}},
+  {"active": true, "message": "never mind, forget the interview", "intent": "cancel"},
+  {"active": true, "message": "wait, how long is the technical interview?", "intent": "question"}
+]

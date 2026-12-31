@@ -1,0 +1,22 @@
+[
+  {"name": "fact_and_follow_up", "turns": [
+    {"message": "How much is the learning budget?", "intent": "question", "contains": "30,000", "source": "handbook.txt"},
+    {"message": "Does it roll over?", "intent": "question", "contains_any": ["not", "no"]}
+  ]},
+  {"name": "unanswerable", "turns": [
+    {"message": "Does the company offer stock options?", "contains": "couldn't find"}
+  ]},
+  {"name": "booking_with_bad_email_and_correction", "turns": [
+    {"message": "I want to book an interview. I'm Asha Rai, email asha@", "intent": "booking", "booked": false},
+    {"message": "Sorry, it's asha@example.com", "booked": false},
+    {"message": "4 May 2099 at 2pm", "booked": false, "contains": "confirm"},
+    {"message": "Actually make it 3pm", "booked": false, "contains": "15:00"},
+    {"message": "yes", "booked": true, "booking": {"email": "asha@example.com", "date": "2099-05-04", "time": "15:00:00"}}
+  ]},
+  {"name": "question_during_booking", "turns": [
+    {"message": "Book an interview for Ben Lee, ben@example.com", "intent": "booking"},
+    {"message": "How long is the technical interview?", "intent": "question", "contains": "60"},
+    {"message": "OK, 6 May 2099 at 2pm", "intent": "booking", "contains": "confirm"},
+    {"message": "cancel it", "booked": false, "contains": "cancel"}
+  ]}
+]

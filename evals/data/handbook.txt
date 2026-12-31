@@ -1,0 +1,124 @@
+Northwind Labs Employee Handbook
+
+Working Hours
+The standard working week at Northwind Labs is 40 hours, Sunday to Thursday. Core collaboration hours are from 11:00 to 15:00, when everyone is expected to be reachable. Outside core hours, employees may arrange their own schedules with their team lead.
+
+Leave Policy
+Full-time employees receive 18 days of paid annual leave per year. Leave accrues monthly. A maximum of 7 unused days can be carried into the next year. Requests longer than three consecutive days must be submitted at least two weeks in advance.
+
+Sick Leave
+Employees receive 12 days of paid sick leave per year. A medical certificate is required for absences longer than two consecutive days. Unused sick leave does not carry over.
+
+Remote Work
+Employees may work remotely up to two days per week after completing their probation period. Fully remote arrangements require written approval from the department head. Remote workers must use the company VPN when accessing internal systems.
+
+Probation
+The probation period is three months. During probation, either side may end employment with seven days of notice. After probation, the notice period is thirty days.
+
+Equipment
+Each engineer is issued a laptop and one external monitor. Laptops are replaced every four years. Lost or stolen devices must be reported to the security team within 24 hours.
+
+Learning Budget
+Every employee has an annual learning budget of 30,000 rupees for courses, books and conferences. The budget does not roll over. Claims must include a receipt and be submitted within 60 days of purchase.
+
+Interview Process
+Candidates complete a take-home assignment, followed by a technical interview of 60 minutes and a culture interview of 30 minutes. Feedback is shared within five working days of the final interview.
+
+Security
+Passwords must be at least 14 characters long and stored in the company password manager. Multi-factor authentication is mandatory for email and source control. Customer data must never be copied to personal devices.
+
+Expenses
+Business travel expenses are reimbursed within 15 days of an approved claim. Meals during travel are capped at 2,000 rupees per day. International travel requires approval from the finance director.
+
+Company Overview
+Northwind Labs is a software company that builds logistics and inventory tools for retailers. The company was founded in 2018 and has its head office in Kathmandu, with a smaller support office in Pokhara. This handbook applies to all full-time and part-time employees. Contractors are covered by their individual agreements and should not rely on this document.
+
+Part-Time Employees
+Part-time employees work at least 20 hours per week. Their annual leave and sick leave are calculated in proportion to the hours they work. Part-time employees receive half of the annual learning budget and are not issued an external monitor unless their team lead requests one.
+
+Public Holidays
+The company observes 13 public holidays each year. The holiday calendar is published by the people team before the start of the year. An employee who is asked to work on a public holiday receives one compensatory day off, which must be used within 90 days.
+
+Compensatory Leave
+Weekend work approved in advance by a team lead earns compensatory leave at one day for each day worked. Compensatory leave from weekend work expires after 60 days and cannot be exchanged for cash.
+
+Bereavement Leave
+Employees may take five days of paid bereavement leave after the death of an immediate family member. For other relatives, two days are available. Bereavement leave is separate from annual leave and sick leave.
+
+Unpaid Leave
+Unpaid leave of up to 30 days may be granted once an employee's paid annual leave has been used. It requires approval from both the team lead and the people team. Annual leave does not accrue during unpaid leave.
+
+Attendance
+Employees who expect to arrive after 11:00 should tell their team before 10:30. Three unexplained absences in a quarter lead to a formal conversation with the people team. Timesheets are only required for staff who bill hours to clients, and are due every Thursday.
+
+Payroll
+Salaries are paid by bank transfer on the last working day of each month. Payslips are available in the people portal two days before payment. Errors in pay should be reported to the finance team within 30 days of the payslip date.
+
+Salary Review
+Salaries are reviewed once a year in the month of Shrawan. A review considers performance, market data and the company's financial position, and does not guarantee an increase. Promotions can happen at either of the two performance cycles.
+
+Performance Reviews
+Performance is reviewed twice a year, in Poush and in Ashadh. Each cycle includes a self-assessment, feedback from at least two colleagues and a meeting with the team lead. An employee rated below expectations receives a written improvement plan lasting eight weeks.
+
+Referral Bonus
+An employee who refers a successful candidate receives a referral bonus of 25,000 rupees. It is paid after the new hire completes probation. Members of the people team and the hiring manager for the role are not eligible.
+
+Application Review
+The people team reviews new applications within ten working days. The take-home assignment should be returned within seven days of being sent. Candidates who need more time may ask for an extension of up to three days.
+
+Onboarding
+New employees are assigned an onboarding buddy for their first 30 days. Security training must be completed within the first week, before access to production systems is granted. The team lead sets written goals for the probation period within the first two weeks.
+
+Training Leave
+Employees may take up to five days of paid training leave per year to attend courses, examinations or conferences. Training leave does not count against annual leave. The course fee itself is paid from the learning budget.
+
+Certifications
+When an employee passes a certification approved in advance by their team lead, the company reimburses the examination fee in addition to the learning budget. A failed attempt is not reimbursed.
+
+Working From Abroad
+Employees may work from outside Nepal for up to 30 days in a calendar year with approval from the department head and the security team. Public wireless networks may only be used together with the company VPN.
+
+Internet and Phone Allowance
+Employees who work remotely receive an internet allowance of 1,500 rupees per month. On-call engineers additionally receive a phone allowance of 1,000 rupees per month.
+
+Office Access
+Each employee receives an access card on their first day. A lost access card must be reported to the office administrator on the same day, and the replacement fee is 500 rupees. Visitors must be signed in and accompanied at all times.
+
+Password and Account Recovery
+Accounts are locked after five failed sign-in attempts. To unlock an account, contact the IT help desk and verify your identity on a video call. The help desk will never ask for your password.
+
+Incident Reporting
+A suspected security incident, such as a phishing link that was clicked or data sent to the wrong person, must be reported to the security team within one hour of discovery. Employees are not penalised for reporting their own mistakes promptly.
+
+Data Classification
+Company data is labelled public, internal or confidential. Customer data is always confidential. Confidential files must not be shared through personal email or personal cloud storage, and access to them is reviewed every quarter.
+
+Code Review
+Every change to production code requires approval from at least one other engineer. Changes to payment or authentication code require two approvals. Releases are not made on Thursdays after 15:00 except to fix an urgent fault.
+
+On-Call Duty
+Engineers on the on-call rota serve one week at a time. They must acknowledge a critical alert within 15 minutes. Each week on call is paid at a flat 5,000 rupees, and an engineer woken between midnight and 06:00 may start work late the next day.
+
+Software and Licences
+Software must be requested through the IT help desk. Requests costing less than 10,000 rupees a year are approved by the team lead, while larger ones also need the finance director. Unlicensed software must not be installed on company devices.
+
+Travel Booking
+Flights and hotels are booked by the office administrator. Economy class is used for all flights shorter than six hours. Hotel costs are capped at 8,000 rupees per night within Nepal.
+
+Local Transport
+Taxi fares are reimbursed for work travel after 20:00 or when carrying company equipment. Personal motorbike use for client visits is reimbursed at 20 rupees per kilometre.
+
+Health Insurance
+The company provides health insurance to full-time employees from their first day. The annual coverage limit is 500,000 rupees per employee. Spouses and children can be added at the employee's own cost during the enrolment window in Baisakh.
+
+Wellness
+Each full-time employee can claim up to 6,000 rupees per year for gym or sports fees. Free eye tests are offered once a year. Confidential counselling is available through an external provider for up to six sessions per year.
+
+Code of Conduct
+Employees are expected to treat colleagues, candidates and customers with respect. Harassment and discrimination are not tolerated. Gifts from vendors worth more than 3,000 rupees must be declined or handed to the people team.
+
+Grievances
+A concern may be raised with a team lead, the people team or anonymously through the reporting form. The people team acknowledges a grievance within three working days and aims to resolve it within 21 days. Retaliation against anyone who raises a concern is prohibited.
+
+Resignation and Exit
+Resignations are submitted in writing to the team lead and the people team. All equipment must be returned on or before the last working day. The final settlement, including payment for unused annual leave, is made within 30 days of the last working day.
