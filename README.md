@@ -193,4 +193,3 @@ python -m evals.pipeline                # needs the Docker stack running
 - No external calendar sync or rescheduling.
 - No TLS; add it at a reverse proxy before public deployment. Failed logins are not rate limited.
 
-See [reliability notes](docs/reliability.md) for migrations and failure handling.
