@@ -143,6 +143,7 @@ The 15-case sample (recursive) was run before the prompt fix.
 | Run | Turn pass rate | Latency p50 / p95 |
 |---|---|---|
 | First run | 11/12 (91.7%) | 0.62 s / 1.14 s |
+| Latest run | 12/12 (100%) | 0.59 s / 1.42 s |
 
 The one failure was a test asking for 10:00, outside interview hours, which the app correctly
 refused. The test now requests 2 pm.
@@ -190,5 +191,6 @@ python -m evals.pipeline                # needs the Docker stack running
 
 - OCR runs only on pages with almost no text layer.
 - No external calendar sync or rescheduling.
-- Tables are created at startup; schema changes need migrations (for example Alembic).
 - No TLS; add it at a reverse proxy before public deployment. Failed logins are not rate limited.
+
+See [reliability notes](docs/reliability.md) for migrations and failure handling.
