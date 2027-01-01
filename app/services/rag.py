@@ -4,6 +4,7 @@ from app.repositories.vector import ScoredChunk, VectorStore
 from app.schemas.api import Message
 from app.services.embedding import Embedder
 from app.services.llm import LLM
+from app.services.sanitize import strip_instructions
 
 NO_ANSWER = "I couldn't find that in the uploaded documents."
 
@@ -43,7 +44,7 @@ class RAGService:
         if not chunks:
             return NO_ANSWER
         context = "\n\n".join(
-            f"[{i}] ({_neutralise(c.filename)})\n{_neutralise(c.text)}"
+            f"[{i}] ({_neutralise(c.filename)})\n{_neutralise(strip_instructions(c.text))}"
             for i, c in enumerate(chunks, start=1)
         )
         # Document text goes in the user turn, never the system prompt, so it has no authority.

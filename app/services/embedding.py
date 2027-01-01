@@ -5,6 +5,8 @@ from typing import Protocol
 
 from fastembed import TextEmbedding
 
+from app.core.errors import EmbeddingError
+
 
 class Embedder(Protocol):
     async def embed_documents(self, texts: list[str]) -> list[list[float]]: ...
@@ -16,9 +18,17 @@ class FastEmbedder:
         self._model = TextEmbedding(model_name=model_name)
 
     async def embed_documents(self, texts: list[str]) -> list[list[float]]:
-        return await asyncio.to_thread(
-            lambda: [v.tolist() for v in self._model.passage_embed(texts)]
-        )
+        try:
+            return await asyncio.to_thread(
+                lambda: [v.tolist() for v in self._model.passage_embed(texts)]
+            )
+        except Exception as exc:  # the ONNX runtime raises many unrelated types
+            raise EmbeddingError("Embedding failed.") from exc
 
     async def embed_query(self, text: str) -> list[float]:
-        return await asyncio.to_thread(lambda: next(iter(self._model.query_embed(text))).tolist())
+        try:
+            return await asyncio.to_thread(
+                lambda: next(iter(self._model.query_embed(text))).tolist()
+            )
+        except Exception as exc:
+            raise EmbeddingError("Embedding failed.") from exc

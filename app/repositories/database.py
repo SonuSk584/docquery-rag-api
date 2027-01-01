@@ -2,7 +2,7 @@
 
 import datetime as dt
 
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
@@ -38,6 +38,46 @@ class Database:
             session.add(document)
             await session.commit()
         return document
+
+    async def claim_document(self, document_id: str, stale_before: dt.datetime) -> bool:
+        """Atomically take over a failed or abandoned upload."""
+        query = (
+            update(Document)
+            .where(
+                Document.id == document_id,
+                or_(
+                    Document.status == "failed",
+                    and_(Document.status == "processing", Document.updated_at < stale_before),
+                ),
+            )
+            .values(status="processing", updated_at=dt.datetime.now(dt.UTC))
+        )
+        async with self._session() as session:
+            result = await session.execute(query)
+            await session.commit()
+        return result.rowcount == 1  # type: ignore[attr-defined]
+
+    async def set_document_status(self, document_id: str, status: str, chunks: int = 0) -> None:
+        query = (
+            update(Document)
+            .where(Document.id == document_id)
+            .values(status=status, chunk_count=chunks)
+        )
+        async with self._session() as session:
+            await session.execute(query)
+            await session.commit()
+
+    async def stale_documents(self, before: dt.datetime) -> list[str]:
+        query = select(Document.id).where(
+            Document.status == "processing", Document.updated_at < before
+        )
+        async with self._session() as session:
+            return list((await session.execute(query)).scalars())
+
+    async def ready_ids(self, document_ids: set[str]) -> set[str]:
+        query = select(Document.id).where(Document.id.in_(document_ids), Document.status == "ready")
+        async with self._session() as session:
+            return set((await session.execute(query)).scalars())
 
     async def booked_times(self, date: dt.date) -> set[dt.time]:
         query = select(Booking.time).where(Booking.date == date)

@@ -8,7 +8,10 @@ from functools import partial
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from qdrant_client import AsyncQdrantClient
+from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
 from redis.asyncio import Redis
+from redis.exceptions import RedisError
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.api import chat, documents
 from app.api.deps import Container
@@ -26,6 +29,8 @@ from app.services.ocr import OCR
 from app.services.rag import RAGService
 from app.services.rate_limit import RateLimiter
 from app.services.schedule import Schedule
+
+logger = logging.getLogger(__name__)
 
 
 def build_container(
@@ -95,11 +100,12 @@ def create_app(container: Container | None = None) -> FastAPI:
         llm = OpenAICompatibleLLM(
             settings.llm_base_url, settings.llm_api_key, settings.llm_model, settings.llm_timeout
         )
-        await db.create_tables()
         await vectors.ensure_collection()
-        app.state.container = build_container(
+        built = build_container(
             settings, db, vectors, redis, FastEmbedder(settings.embedding_model), llm
         )
+        await built.ingestion.reconcile()
+        app.state.container = built
         try:
             yield
         finally:
@@ -115,6 +121,23 @@ def create_app(container: Container | None = None) -> FastAPI:
     @app.exception_handler(AppError)
     async def app_error(_: Request, exc: AppError) -> JSONResponse:
         return JSONResponse(status_code=exc.status_code, content={"detail": str(exc)})
+
+    async def unavailable(_: Request, exc: Exception) -> JSONResponse:
+        logger.error("dependency failure: %r", exc)
+        return JSONResponse(
+            status_code=503,
+            content={"detail": "A backing service is unavailable. Please retry."},
+            headers={"Retry-After": "5"},
+        )
+
+    for error in (
+        RedisError,
+        SQLAlchemyError,
+        ResponseHandlingException,
+        UnexpectedResponse,
+        ConnectionError,
+    ):
+        app.add_exception_handler(error, unavailable)
 
     @app.get("/health", tags=["ops"])
     async def health() -> dict[str, str]:

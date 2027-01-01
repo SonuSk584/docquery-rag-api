@@ -112,7 +112,9 @@ class ChatService:
         state: SessionState,
         document_ids: list[str] | None,
     ) -> ChatResponse:
-        chunks = await self._rag.retrieve(question, owner_id, document_ids)
+        found = await self._rag.retrieve(question, owner_id, document_ids)
+        ready = await self._db.ready_ids({c.document_id for c in found}) if found else set()
+        chunks = [c for c in found if c.document_id in ready]
         answer = await self._rag.generate(question, chunks, state.history)
         # A detour question keeps collected details but voids a pending "yes".
         state.awaiting_confirmation = False

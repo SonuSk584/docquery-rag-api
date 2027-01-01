@@ -27,3 +27,11 @@ class SessionBusyError(AppError):
 
 class SlotTakenError(AppError):
     status_code = 409
+
+
+class DocumentBusyError(AppError):
+    status_code = 409
+
+
+class EmbeddingError(AppError):
+    status_code = 503

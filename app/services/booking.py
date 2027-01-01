@@ -43,7 +43,10 @@ def validate_slots(slots: BookingSlots, now: dt.datetime) -> tuple[BookingSlots,
 
     if clean.time:
         try:
-            time = dt.time.fromisoformat(clean.time).replace(second=0, microsecond=0, tzinfo=None)
+            parsed = dt.time.fromisoformat(clean.time)
+            if parsed.tzinfo:
+                raise ValueError("offsets are not supported")
+            time = parsed.replace(second=0, microsecond=0)
             clean.time = time.strftime("%H:%M")
             if date == now.date() and time <= now.time():
                 errors.append("That time has already passed today.")
